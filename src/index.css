@@ -1,0 +1,122 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at top, rgba(255, 128, 0, 0.16), transparent 45%),
+    linear-gradient(180deg, #070707 0%, #0b0b0b 55%, #070707 100%);
+  color: #f4f4f4;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: #ffb36b;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ff8000;
+}
+
+input[type='date'] {
+  color-scheme: dark;
+}
+
+select,
+option {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+::selection {
+  background: rgba(255, 128, 0, 0.35);
+  color: #fff4e6;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[#131313]/95 border border-white/10 shadow-panel transition-all duration-200 ease-out;
+  }
+
+  .kicker {
+    @apply text-[11px] uppercase tracking-[0.35em] text-white/75;
+  }
+
+  .section-title {
+    @apply font-display text-3xl text-white;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-white/70;
+  }
+
+  .field-label {
+    @apply text-xs uppercase tracking-[0.18em] text-white/70;
+  }
+
+  .section-card {
+    @apply glass-panel rounded-2xl px-6 py-5;
+  }
+
+  .accent-text {
+    @apply text-accent;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.35s ease-out both;
+  }
+
+  .rise-in {
+    animation: riseIn 0.45s ease-out both;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
